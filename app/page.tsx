@@ -7,7 +7,11 @@ function subscribeToHome(change: () => void) {
   return () => window.removeEventListener("hashchange", change);
 }
 
-function HomeDropdown({ second, onSelect }: { second: boolean; onSelect?: () => void }) {
+function NavDropdown({ title, second, onSelect }: {
+  title: "Home" | "Shop";
+  second: boolean;
+  onSelect: (destination?: string) => void;
+}) {
   const dropdown = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     function dismiss(event: Event) {
@@ -29,22 +33,40 @@ function HomeDropdown({ second, onSelect }: { second: boolean; onSelect?: () => 
     }
   }
   return (
-    <details className="homes" ref={dropdown} onKeyDown={event => {
+    <details className="nav-drop" ref={dropdown} onKeyDown={event => {
       if (event.key === "Escape" && event.currentTarget.open) {
         event.preventDefault();
         close();
       }
     }}>
-      <summary className="active">Home <span aria-hidden>⌄</span></summary>
-      <div className="home-links">
-        {[1, 2].map(number => (
+      <summary className={title === "Home" ? "active" : undefined}>
+        {title}
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16">
+          <path d="M3 6l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+        </svg>
+      </summary>
+      <div className="nav-options">
+        {title === "Shop" ? <>
+          {menu.map(([category], i) => (
+            <button key={category} onClick={() => { close(); onSelect(category); }}>
+              <span className="nav-image" style={{backgroundImage: "url(/"+i+".webp)"}}/>
+              {category}
+            </button>
+          ))}
+          <button className="all-products" onClick={() => { close(); onSelect("Our Menu"); }}>
+            All desserts <Icon name="Arrow"/>
+          </button>
+        </> : [1, 2].map(number => (
           <a key={number} href={"#home-" + number}
             aria-current={number === (second ? 2 : 1) ? "page" : undefined}
             onClick={() => {
               close();
-              onSelect?.();
+              onSelect();
               window.scrollTo(0, 0);
-            }}>Home {number}</a>
+            }}>
+            <span className="nav-image" style={{backgroundImage: number === 1 ? "url(/jar.webp)" : "url(/hero.webp)"}}/>
+            Home {number}
+          </a>
         ))}
       </div>
     </details>
@@ -109,13 +131,17 @@ export default function Home() {
       </div>
     );
   }
+  const dropdowns = (["Home", "Shop"] as const).map(title => (
+    <NavDropdown key={title} title={title} second={second}
+      onSelect={destination => destination ? open(destination) : dialog.current?.close()}/>
+  ));
   const logo = <a href={second ? "#home-2" : "#home-1"} onClick={()=>window.scrollTo(0,0)} className="logo" aria-label="Addicted to Sugar home" />;
   return <>
     <div className="notice"><Icon name="Truck"/> Free delivery within 3 km <b>•</b> Pickup available</div>
     <header>
       <button className="mobile" aria-label="Menu" onClick={()=>open("Menu")}><Icon name="Menu"/></button>
       {logo}
-      <nav><HomeDropdown second={second}/><button onClick={()=>open("Our Menu")}>Shop <span>⌄</span></button><button onClick={()=>open("FruChoco")}>FruChoco</button><button onClick={()=>open("Our Story")}>Our Story</button></nav>
+      <nav>{dropdowns}<button onClick={()=>open("FruChoco")}>FruChoco</button><button onClick={()=>open("Our Story")}>Our Story</button></nav>
       <div className="tools"><button className="location" onClick={()=>open("Delivery & Pickup")}><Icon name="Location"/>Hyderabad</button>
         {(["Search","Wishlist","Bag"] as const).map(name=><button key={name} aria-label={name} onClick={()=>open(name)}><Icon name={name}/>{name==="Bag" && <small>{count}</small>}</button>)}
       </div>
@@ -222,9 +248,9 @@ export default function Home() {
       <article>
         <button className="close" aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>
         <h3>{panel==="Bag"?"Your bag":panel}</h3>
-        {panel==="Menu" && <HomeDropdown second={second} onSelect={()=>dialog.current?.close()}/>}
+        {panel==="Menu" && <div className="mobile-links">{dropdowns}</div>}
         {panel==="Search" && <input autoFocus type="search" placeholder="Search desserts…" value={query} onChange={e=>setQuery(e.target.value)}/>}
-        {panel==="Menu" && ["Our Menu","FruChoco","Our Story","Delivery & Pickup"].map(n=><button className="link" key={n} onClick={()=>open(n)}>{n} →</button>)}
+        {panel==="Menu" && ["FruChoco","Our Story","Delivery & Pickup"].map(n=><button className="link" key={n} onClick={()=>open(n)}>{n} →</button>)}
         {panel==="Our Story" && <p>Addicted to Sugar is a Hyderabad dessert brand. Our signature FruChoco pairs the bright tang of fresh fruit with warm, flowing chocolate. Explore our brownies, cookies, jar cakes and shakes for more ways to indulge.</p>}
         {panel==="Delivery & Pickup" && <p>We offer free delivery within 3 km of our Hyderabad kitchen. Outside this area, please choose pickup. Address checks will be available when online ordering opens.</p>}
         {items.map(i=>{
@@ -243,11 +269,12 @@ export default function Home() {
           <p>{pickup?"Pickup in Hyderabad":"Free delivery within 3 km"} · Preview only. Orders and payments are disabled.</p>
         </>}
         {count>0 && panel!=="Bag" && <button className="cta" onClick={()=>open("Bag")}>View bag ({count}) →</button>}
-        {panel!=="Our Menu" && <button className="link" onClick={()=>open("Our Menu")}>Explore all desserts →</button>}
+        {panel!=="Our Menu" && panel!=="Menu" && <button className="link" onClick={()=>open("Our Menu")}>Explore all desserts →</button>}
       </article>
     </dialog>
   </>;
 }
+
 
 
 
