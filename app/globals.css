@@ -3,11 +3,11 @@
 body{margin:0;background:var(--cream);color:var(--ink);font:16px Arial,sans-serif}
 button,a{background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:none;padding:0}
 button:hover,a:hover{color:var(--bronze)}
-header,nav,.tools,.notice,.location,.cta,.label,h2,footer,.actions{display:flex;align-items:center}
+header,nav,.tools,.notice,.location,.cta,.label,h2,.actions{display:flex;align-items:center}
 .notice{height:35px;background:#321708;color:#fff4e6;justify-content:center;gap:11px;font-size:13px;letter-spacing:.35px}
 .notice svg{width:19px}
 .notice b{color:#e8bd82}
-header,footer{padding:0 6%;justify-content:space-between;height:89px}
+header{padding:0 6%;justify-content:space-between;height:89px}
  .logo{display:block;width:110px;aspect-ratio:1;flex:none;border-radius:50%;background:center/102% url(/brand.png);position:relative}
 /* Display the original jar and lettering side by side in the header. */
 header .logo{display:flex;align-items:center;width:auto;aspect-ratio:auto;background:none;border-radius:0;gap:9px;filter:brightness(1.15);mix-blend-mode:multiply}
@@ -15,7 +15,6 @@ header .logo::before,header .logo::after{content:"";background-image:url(/brand.
 header .logo::before{width:82px;aspect-ratio:490/420;background-size:255.92% auto;background-position:53.66% 18.59%}
 header .logo::after{width:152px;aspect-ratio:960/438;clip-path:polygon(0 0,100% 0,100% 65%,83% 100%,17% 100%,0 65%);background-size:130.625% auto;background-position:51.02% 71.08%}
 header{height:96px}
-footer .logo{width:92px}
 
 
 nav{gap:3vw;font-size:15px}
@@ -39,9 +38,6 @@ h2:before,h2:after{background:#ac7338;width:56px}
 .grid button{font:normal clamp(19px,1.65vw,34px) Georgia,serif}
 .photo{display:block;background-size:cover;aspect-ratio:1;border-radius:50% 50% 14px 14px;outline:1px solid #c49459;outline-offset:4px;margin-bottom:21px;transition:transform .25s}
 .grid button:hover .photo{transform:translateY(-5px)}
-footer{background:#32140e;color:var(--cream);gap:30px;height:125px}
-footer .logo{margin-right:auto}
-footer button:hover,footer a:hover{color:#e9bc7e}
 dialog{background:var(--cream);color:inherit;border:0;border-radius:22px;padding:0;width:min(94%,550px);max-height:85dvh}
 dialog::backdrop{background:#1a0906aa}
 body:has(dialog[open]){overflow:hidden}
@@ -64,15 +60,13 @@ nav,.location{display:none}.mobile{display:block}.logo{margin-right:auto;margin-
 header{height:74px;padding:0 5%}.tools{gap:15px}.tools svg{width:21px}
 header .logo{margin-left:clamp(8px,3vw,18px);gap:4px}
 header .logo::before{width:clamp(42px,14vw,68px)}
-header .logo::after{width:clamp(88px,27vw,130px)}footer .logo{width:72px}
+header .logo::after{width:clamp(88px,27vw,130px)}
 .cta{padding:12px 20px;font-size:14px}
 .categories{padding:31px 5% 40px}
 h2{font-size:30px;gap:12px;margin-bottom:24px}
 h2:before,h2:after{width:28px}
 .grid{grid-template-columns:repeat(2,1fr);gap:23px 22px}
 .photo{margin-bottom:16px}
-footer{flex-wrap:wrap;gap:14px;font-size:13px;height:auto;padding:30px 5%}
-footer .logo{margin-left:0}
 article{padding:24px 17px}.item{gap:12px}h3{font-size:27px}
 }
 
@@ -85,10 +79,15 @@ header{background:#fffaf4;border-bottom:1px solid #d9bc94}
 .label{color:var(--bronze);font:600 clamp(11px,1vw,18px) Georgia;letter-spacing:.28em;text-transform:uppercase;gap:14px}
 .label:before{content:"✦";font-size:1.6em}
 .label:after{content:"";width:55px;height:1px;background:currentColor}
-h1{font:normal 7.7vw/.92 Georgia,serif;letter-spacing:-.05em;margin:1.5vw 0}
+h1{font:normal 7.7vw/.92 Georgia,serif;letter-spacing:-.05em;margin:1.2vw 0 .9vw}
+.copy em{display:block;margin-top:.06em;word-spacing:.06em}
 em{font:normal 5.8vw/1 "Edwardian Script ITC","French Script MT","Brush Script MT","Segoe Script",cursive;color:#90521e;letter-spacing:-.045em;white-space:nowrap}
-.hero p{color:#654434;font-size:clamp(16px,1.28vw,23px);max-width:24em;margin:0 0 2vw}
-.choices{display:flex;align-items:center;gap:2vw}
+.hero p{color:#654434;font-size:clamp(16px,1.28vw,23px);max-width:24em;margin:0 0 clamp(18px,1.5vw,26px)}
+.choices{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}
+.choices .cta{justify-content:center;transition:background-color .2s,color .2s}
+.choices .cta.discover{background:#fffaf475;color:#552a14;box-shadow:inset 0 0 0 1.5px #a5723e}
+.choices .cta.discover:hover{background:#855023;color:white}
+.choices button:focus-visible{outline:2px solid #935b29;outline-offset:4px}
 .hero .cta{background:#39190c;color:#fff5e6}
 .fruit{font-size:15px;border-bottom:1px solid #a5723e;padding:5px 0}
 .categories{background:#fffaf4}
@@ -103,13 +102,13 @@ em{font:normal 5.8vw/1 "Edwardian Script ITC","French Script MT","Brush Script M
 .copy{width:100%}
 .label,.choices{justify-content:center}
 .label:after{content:"✦";width:auto;height:auto;background:none;font-size:1.6em}
-h1{font-size:17vw;margin:16px auto}
+h1{font-size:17vw;margin:14px auto 10px}
 em{font-size:11.5vw}
 .hero p{font-size:15px;margin:0 auto 19px}
-.choices{gap:5vw}
+.choices{gap:10px}
 .jar{position:relative;right:auto;width:108%;margin-top:20px}
 }
-@media(max-width:355px){.choices{flex-direction:column;gap:6px}}
+@media(max-width:365px){.choices{flex-direction:column;max-width:235px;margin:auto}}
 @media(min-width:761px) and (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr);gap:26px}}
 
 .nav-drop{position:relative;z-index:3}
@@ -211,3 +210,40 @@ nav .active + .nav-options{width:184px}
 @media(max-width:375px){.pick-list{grid-template-columns:1fr}}
 
 
+
+
+footer{padding:0 7%;background:#2c120b;color:#f6e7d7;font-size:15px;border-top:3px double #ba8754}
+.footer-main{display:grid;grid-template-columns:auto 1.5fr 1fr 1.2fr;gap:6vw;padding:54px 0 44px}
+footer .logo{width:clamp(130px,11vw,175px);margin:0;align-self:center;outline:1px solid #bc8b56;outline-offset:5px}
+footer h2{justify-content:flex-start;gap:6px;margin:0 0 14px;color:#ecc18b;font:normal 24px/1.25 Georgia,serif;letter-spacing:-.02em}
+footer h2:before,footer h2:after{display:none}
+footer button{display:flex;align-items:center;gap:10px;text-align:left;min-height:36px}
+footer button:hover{color:#edbd81;text-decoration:underline;text-underline-offset:5px}
+footer :focus-visible{outline:2px solid #ecc18b;outline-offset:3px}
+.footer-shop div{display:grid;grid-template-columns:repeat(2,1fr);column-gap:20px}
+.footer-local p{margin:0;line-height:1.8}
+.footer-local button{color:#ecc18b;margin-top:7px}
+footer svg{width:19px}
+.footer-base{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff30;padding:15px 0;color:#dfc4b0;font-size:13px}
+.footer-base svg{transform:rotate(-90deg);width:16px}
+@media(max-width:1100px){
+  footer{padding:0 5%;font-size:14px}
+  .footer-main{gap:3vw}
+  footer .logo{width:110px}
+}
+@media(max-width:860px){
+  .footer-main{grid-template-columns:1.7fr 1fr;gap:24px 5vw;padding:36px 0 30px}
+  footer .logo{grid-area:1/2;justify-self:center;width:clamp(90px,23vw,125px)}
+  .footer-local{grid-area:1/1}
+  .footer-main section:not(.footer-local){border-top:1px solid #ffffff30;padding-top:22px}
+  footer h2{font-size:21px;margin-bottom:8px}
+  footer button{min-height:42px}
+  .footer-shop div{column-gap:8px}
+  .footer-local button{margin-top:0}
+  .footer-base{padding:9px 0}
+}
+@media(max-width:380px){
+  .footer-main{column-gap:12px;grid-template-columns:1.85fr 1fr}
+  footer{font-size:13px}
+  footer .logo{width:78px}
+}

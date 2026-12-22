@@ -109,6 +109,7 @@ export default function Home() {
   }
   useEffect(()=>{
     if(panel) dialog.current?.showModal();
+    else dialog.current?.close();
     dialog.current?.scrollTo(0,0);
   },[panel]);
   function change(i:number, by:number) {
@@ -133,7 +134,7 @@ export default function Home() {
   }
   const dropdowns = (["Home", "Shop"] as const).map(title => (
     <NavDropdown key={title} title={title} second={second}
-      onSelect={destination => destination ? open(destination) : dialog.current?.close()}/>
+      onSelect={destination => open(destination ?? "")}/>
   ));
   const logo = <a href={second ? "#home-2" : "#home-1"} onClick={()=>window.scrollTo(0,0)} className="logo" aria-label="Addicted to Sugar home" />;
   return <>
@@ -160,11 +161,11 @@ export default function Home() {
       <section className="hero">
         <div className="copy">
           <div className="label">Addicted to Sugar</div>
-          <h1>Jar Cakes<br/><em>made with love</em></h1>
+          <h1>Jar Cakes<em>made with love</em></h1>
           <p>Layers of chocolate sponge, silky cream and rich ganache, made fresh in Hyderabad.</p>
           <div className="choices">
             <button className="cta" onClick={()=>open("Jar Cakes")}>Shop Jar Cakes <Icon name="Arrow"/></button>
-            <button className="fruit" onClick={()=>open("FruChoco")}>Discover FruChoco</button>
+            <button className="cta discover" onClick={()=>open("FruChoco")}>Discover FruChoco</button>
           </div>
         </div>
         <div className="jar" role="img" aria-label="Chocolate and cream jar cake topped with chocolate curls">
@@ -243,7 +244,38 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <footer>{logo}<button onClick={()=>open("Delivery & Pickup")}>Delivery & Pickup</button><button onClick={()=>open("Our Story")}>Our Story</button></footer>
+    <footer>
+      <div className="footer-main">
+        {logo}
+        <section className="footer-shop">
+          <h2>Shop desserts</h2>
+          <div>
+            {menu.map(([category]) => (
+              <button key={category} onClick={() => open(category)}>{category}</button>
+            ))}
+          </div>
+        </section>
+        <section>
+          <h2>Explore</h2>
+          <button onClick={() => open("Our Story")}>Our story</button>
+          <button onClick={() => open("Wishlist")}>Wishlist</button>
+          <button onClick={() => open("Bag")}>Shopping bag</button>
+        </section>
+        <section className="footer-local">
+          <h2><Icon name="Location"/>Hyderabad</h2>
+          <p>Free delivery within 3 km.<br/>Pickup available at our kitchen.</p>
+          <button onClick={() => open("Delivery & Pickup")}>
+            Delivery &amp; pickup <Icon name="Arrow"/>
+          </button>
+        </section>
+      </div>
+      <div className="footer-base">
+        <span>© Addicted to Sugar</span>
+        <button onClick={() => window.scrollTo({top: 0})}>
+          Back to top <Icon name="Arrow"/>
+        </button>
+      </div>
+    </footer>
     <dialog ref={dialog} onClose={()=>setPanel("")} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <article>
         <button className="close" aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>
