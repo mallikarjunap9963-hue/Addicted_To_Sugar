@@ -129,6 +129,7 @@ export default function Home() {
     update(old=>old.map((n,j)=>j===i?Math.max(0,n+by):n));
   }
   const count = bag.reduce((a,b)=>a+b,0);
+  const total = bag.reduce((sum,n,i)=>sum+n*menu[i][2],0);
   const items = menu.map((_,i)=>i).filter(i=>{
     if(panel==="Bag") return bag[i]>0;
     if(panel==="Wishlist") return saved.includes(i);
@@ -313,10 +314,17 @@ export default function Home() {
         </button>
       </div>
     </footer>
-    <dialog ref={dialog} onClose={()=>setPanel("")} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+    {count > 0 && (
+      <button className="mobile-bag" onClick={() => open("Bag")}>
+        <Icon name="Bag"/> View bag ({count})
+        <strong>₹{total}</strong>
+        <Icon name="Arrow"/>
+      </button>
+    )}
+    <dialog aria-labelledby="panel-title" ref={dialog} onClose={()=>setPanel("")} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <article>
         <button className="close" aria-label="Close" onClick={()=>dialog.current?.close()}>×</button>
-        <h3>{panel==="Bag"?"Your bag":panel}</h3>
+        <h3 id="panel-title">{panel==="Bag"?"Your bag":panel}</h3>
         {panel==="Menu" && <div className="mobile-links">{dropdowns}</div>}
         {panel==="Search" && <input autoFocus type="search" placeholder="Search desserts…" value={query} onChange={e=>setQuery(e.target.value)}/>}
         {panel==="Menu" && ["FruChoco","Our Story","Delivery & Pickup"].map(n=><button className="link" key={n} onClick={()=>open(n)}>{n} →</button>)}
@@ -333,7 +341,7 @@ export default function Home() {
         })}
         {!items.length && ["Bag","Wishlist","Search"].includes(panel) && <p>{panel==="Search"?"No matching desserts.":panel==="Bag"?"Your bag is empty.":"Tap a heart to save your favourites."}</p>}
         {panel==="Bag" && count>0 && <>
-          <strong>Total ₹{bag.reduce((sum,n,i)=>sum+n*menu[i][2],0)}</strong>
+          <strong>Total ₹{total}</strong>
           <div className="actions">{["Delivery","Pickup"].map((n,i)=><button key={n} aria-pressed={pickup===!!i} onClick={()=>choose(!!i)}>{n}</button>)}</div>
           <p>{pickup?"Pickup in Hyderabad":"Free delivery within 3 km"} · Preview only. Orders and payments are disabled.</p>
         </>}
@@ -343,6 +351,7 @@ export default function Home() {
     </dialog>
   </>;
 }
+
 
 
 
