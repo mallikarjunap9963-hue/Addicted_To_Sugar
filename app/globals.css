@@ -4,9 +4,11 @@ body{margin:0;background:var(--cream);color:var(--ink);font:16px Arial,sans-seri
 button,a{background:none;border:none;color:inherit;font:inherit;cursor:pointer;text-decoration:none;padding:0}
 button:hover,a:hover{color:var(--bronze)}
 header,nav,.tools,.notice,.location,.cta,.label,h2,.actions{display:flex;align-items:center}
-.notice{height:35px;background:#321708;color:#fff4e6;justify-content:center;gap:11px;font-size:13px;letter-spacing:.35px}
-.notice svg{width:19px}
-.notice b{color:#e8bd82}
+html{scroll-padding-top:48px}
+.notice{position:sticky;top:0;z-index:10;min-height:40px;padding:6px 8px;background:#321708;color:#fff4e6;justify-content:center;gap:12px;font-size:14px;letter-spacing:.3px;box-shadow:0 2px 8px #32170824}
+.notice svg,.notice strong{color:#ffda9d}
+.notice strong{text-transform:uppercase;letter-spacing:.65px}
+.notice span{border-left:1px solid #e8bd8280;padding-left:12px}
 header{padding:0 6%;justify-content:space-between;height:89px}
  .logo{display:block;width:110px;aspect-ratio:1;flex:none;border-radius:50%;background:center/102% url(/brand.png);position:relative}
 /* Display the original jar and lettering side by side in the header. */
@@ -56,7 +58,10 @@ input{width:100%;border:1px solid #cfae9b;border-radius:10px;padding:13px;font:i
 nav,.location{display:none}.mobile{display:block}.logo{margin-right:auto;margin-left:24px}
 }
 @media(max-width:760px){
-.notice{font-size:11px;gap:7px;height:31px}
+.notice{font-size:clamp(11px,3vw,13px);gap:7px;min-height:36px;letter-spacing:0}
+.notice svg{width:19px}
+.notice strong{letter-spacing:.2px}
+.notice span{padding-left:7px}
 header{height:74px;padding:0 5%}.tools{gap:15px}.tools svg{width:21px}
 header .logo{margin-left:clamp(8px,3vw,18px);gap:4px}
 header .logo::before{width:clamp(42px,14vw,68px)}
@@ -246,4 +251,72 @@ footer svg{width:19px}
   .footer-main{column-gap:12px;grid-template-columns:1.85fr 1fr}
   footer{font-size:13px}
   footer .logo{width:78px}
+}
+
+/* FruChoco collection */
+.edition{font:600 clamp(11px,1vw,16px) Arial;letter-spacing:.2em;text-transform:uppercase}
+.orchard{--ink:#521e29;--bronze:#942e42;color:var(--ink)}
+.orchard-hero{display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8vw;padding:4vw 8%;background:linear-gradient(120deg,#f7c9be,#fff0df)}
+.orchard-photo{aspect-ratio:1;background:url(/orchard.webp) center/cover;border-radius:50% 50% 6px 6px;outline:1px solid #b36454;outline-offset:9px}
+.orchard-hero h1{font-size:7.2vw;line-height:1;letter-spacing:-.065em;margin:1.4vw 0}
+.orchard-hero i,.orchard .edition{color:var(--bronze)}
+.orchard-hero p,.bakery-hero p{font-size:clamp(16px,1.3vw,23px);max-width:25em;margin:0 0 26px}
+.orchard .grid{grid-template-columns:repeat(3,1fr)}
+.orchard .grid button{display:flex;align-items:center;gap:6%;background:#fbe6dd;border-radius:60px;padding:8px 6% 8px 8px}
+.orchard .grid button:after{content:"↗";margin-left:auto;color:var(--bronze);font:20px Arial}
+.orchard .photo{width:26%;border-radius:50%;outline:none;margin:0}
+.orchard .spotlight{background:#561d2b}
+.orchard .feature-photo{background:url(/jar.webp) center/cover}
+.orchard .spotlight .label{color:#ffd5ba}
+.orchard .pick-detail span{border-radius:50% 50% 5px 5px}
+.orchard .delivery{background:#fbe6dd}
+.orchard .categories,.bakery .categories{padding-block:4vw}
+
+/* Bakery collection */
+.bakery-hero{text-align:center;background:#27120b url(/bakery.webp) center/cover;color:#fff3da;padding:6vw 0}
+.bakery-hero h1{font:normal 7vw/.95 Georgia,serif;margin:1.8vw 0}
+.bakery-hero i,.bakery-hero .edition{color:#f7cb87}
+.bakery-hero p{margin-inline:auto;max-width:35vw}
+.bake-links{display:flex;justify-content:center;gap:12px}
+.bake-links button{padding:15px 22px;font-weight:bold;font-size:14px;border:1px solid #edc28c;border-radius:5px}
+.bake-links button:first-child,.bake-links button:hover{background:#f8d69e;color:#301609}
+.bake-links button:first-child:hover{background:#ffefce}
+.bakery .grid button{position:relative;border-radius:6px;overflow:hidden;color:white;isolation:isolate;padding:100% 0 10%;background:#281509}
+.bakery .photo{position:absolute;inset:0;z-index:-2;aspect-ratio:auto;background-size:cover;background-position:center;outline:none;border-radius:0;margin:0}
+.bakery .grid button:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#210c03f5);z-index:-1}
+.bakery .grid button:hover .photo{transform:scale(1.06)}
+.bakery .spotlight{margin:0 6%;background:#f5e2c8;color:#381b14}
+.bakery .feature-copy{padding:4vw}
+.bakery .pick-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 4vw}
+.bakery .pick{position:relative;padding:20px 0 20px 36%;border-top:1px solid #dec7ac}
+.bakery .pick-detail span{position:absolute;left:0;top:20px;width:31%;border-radius:6px}
+.bakery .pick .actions{max-width:235px}
+.nav-options a:nth-child(4) .nav-image{background-position:left}
+@media(max-width:900px){
+  .orchard .grid button{font-size:18px}
+  .bakery .pick-list{grid-template-columns:1fr}
+  .bakery .pick-detail span{max-width:180px}
+  .bakery .pick{min-height:222px}
+}
+@media(max-width:760px){
+  .orchard-hero{display:flex;flex-direction:column-reverse;text-align:center;padding:36px 5% 32px;gap:26px}
+  .orchard-hero h1,.bakery-hero h1{font-size:clamp(49px,14vw,78px);margin:15px auto}
+  .orchard-hero .cta{margin:auto}
+  .orchard-photo{width:min(76vw,360px);outline-offset:6px}
+  .orchard-hero p,.bakery-hero p{font-size:15px;margin:0 auto 18px;max-width:22em}
+  .orchard .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .orchard .grid button{font-size:clamp(15px,4vw,19px);padding:5px}
+  .orchard .grid button:after{display:none}
+  .orchard .categories,.bakery .categories{padding-block:32px}
+  .bakery-hero{padding:76px 6%;background-image:linear-gradient(90deg,#210d06ed 5%,#210d06b5 54%,#210d0620),url(/bakery.webp);background-size:cover;background-position:right center;text-align:left}
+  .bakery-hero p{margin-left:0;max-width:68%}
+  .bakery-hero .edition{letter-spacing:.12em}
+  .bake-links{gap:8px;justify-content:flex-start}
+  .bake-links button:last-child{background:#29140dbf}
+  .bake-links button{font-size:13px;padding:14px 10px}
+  .bakery .spotlight{margin:0}
+  .bakery .feature-copy{padding:24px 6% 36px}
+  .bakery .pick-list{gap:4px}
+  .bakery .pick{min-height:0}
+  .bakery .pick-detail span{max-width:145px}
 }

@@ -2,14 +2,25 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+const homes = [
+  { theme: "cakes", image: "jar" },
+  { theme: "fruchoco", image: "hero" },
+  { theme: "orchard", image: "orchard" },
+  { theme: "bakery", image: "bakery" },
+];
+
+function currentHome() {
+  return homes.findIndex((_, index) => location.hash === "#home-" + (index + 1)) + 1 || 1;
+}
+
 function subscribeToHome(change: () => void) {
   window.addEventListener("hashchange", change);
   return () => window.removeEventListener("hashchange", change);
 }
 
-function NavDropdown({ title, second, onSelect }: {
+function NavDropdown({ title, home, onSelect }: {
   title: "Home" | "Shop";
-  second: boolean;
+  home: number;
   onSelect: (destination?: string) => void;
 }) {
   const dropdown = useRef<HTMLDetailsElement>(null);
@@ -56,16 +67,16 @@ function NavDropdown({ title, second, onSelect }: {
           <button className="all-products" onClick={() => { close(); onSelect("Our Menu"); }}>
             All desserts <Icon name="Arrow"/>
           </button>
-        </> : [1, 2].map(number => (
-          <a key={number} href={"#home-" + number}
-            aria-current={number === (second ? 2 : 1) ? "page" : undefined}
+        </> : homes.map(({ image }, index) => (
+          <a key={image} href={"#home-" + (index + 1)}
+            aria-current={index + 1 === home ? "page" : undefined}
             onClick={() => {
               close();
               onSelect();
               window.scrollTo(0, 0);
             }}>
-            <span className="nav-image" style={{backgroundImage: number === 1 ? "url(/jar.webp)" : "url(/hero.webp)"}}/>
-            Home {number}
+            <span className="nav-image" style={{backgroundImage: "url(/" + image + ".webp)"}}/>
+            Home {index + 1}
           </a>
         ))}
       </div>
@@ -96,7 +107,9 @@ function Icon({name}:{name:keyof typeof paths}) {
 }
 
 export default function Home() {
-  const second = useSyncExternalStore(subscribeToHome, () => location.hash === "#home-2", () => false);
+  const home = useSyncExternalStore(subscribeToHome, currentHome, () => 1);
+  const second = home === 2;
+  const showJar = second || home === 3;
   const dialog = useRef<HTMLDialogElement>(null);
   const [panel, setPanel] = useState("");
   const [query, setQuery] = useState("");
@@ -122,7 +135,7 @@ export default function Home() {
     if(panel==="Search") return menu[i].join(" ").toLowerCase().includes(query.trim().toLowerCase());
     return panel==="Our Menu" || menu[i][0]===panel;
   });
-  const feature = second ? menu[2] : menu[0];
+  const feature = showJar ? menu[2] : menu[0];
   function productActions(i: number) {
     const name = menu[i][1];
     return (
@@ -133,12 +146,16 @@ export default function Home() {
     );
   }
   const dropdowns = (["Home", "Shop"] as const).map(title => (
-    <NavDropdown key={title} title={title} second={second}
+    <NavDropdown key={title} title={title} home={home}
       onSelect={destination => open(destination ?? "")}/>
   ));
-  const logo = <a href={second ? "#home-2" : "#home-1"} onClick={()=>window.scrollTo(0,0)} className="logo" aria-label="Addicted to Sugar home" />;
+  const logo = <a href={"#home-" + home} onClick={()=>window.scrollTo(0,0)} className="logo" aria-label="Addicted to Sugar home" />;
   return <>
-    <div className="notice"><Icon name="Truck"/> Free delivery within 3 km <b>•</b> Pickup available</div>
+    <div className="notice">
+      <Icon name="Truck"/>
+      <strong>Free delivery up to 3 km</strong>
+      <span>Pickup available</span>
+    </div>
     <header>
       <button className="mobile" aria-label="Menu" onClick={()=>open("Menu")}><Icon name="Menu"/></button>
       {logo}
@@ -147,8 +164,28 @@ export default function Home() {
         {(["Search","Wishlist","Bag"] as const).map(name=><button key={name} aria-label={name} onClick={()=>open(name)}><Icon name={name}/>{name==="Bag" && <small>{count}</small>}</button>)}
       </div>
     </header>
-    <main className={second ? "fruchoco" : "cakes"}>
-      {second ? (
+    <main className={homes[home - 1].theme}>
+      {home === 4 ? (
+        <section className="bakery-hero">
+          <div className="edition">Addicted to Sugar · Hyderabad</div>
+          <h1>Brownies <i>&amp;</i><br/> Cookies</h1>
+          <p>Fudgy centres, crisp edges and plenty of chocolate.</p>
+          <div className="bake-links">
+            <button onClick={() => open("Brownies")}>Shop brownies</button>
+            <button onClick={() => open("Cookies")}>Shop cookies</button>
+          </div>
+        </section>
+      ) : home === 3 ? (
+        <section className="orchard-hero">
+          <div className="orchard-photo" role="img" aria-label="Fresh strawberries and mango with melted chocolate" />
+          <div>
+            <div className="edition">✦ &nbsp; Signature FruChoco</div>
+            <h1>Fruit meets<br/><i>chocolate.</i></h1>
+            <p>Fresh fruit, a generous pour of milk chocolate and a spoon for every last drop.</p>
+            <button className="cta" onClick={() => open("FruChoco")}>Shop FruChoco <Icon name="Arrow"/></button>
+          </div>
+        </section>
+      ) : second ? (
         <section className="hero">
           <div>
             <div className="label">Signature FruChoco</div>
@@ -181,7 +218,7 @@ export default function Home() {
       </section>
       )}
       <section className="categories" id="categories">
-        <h2>Shop by Category</h2>
+        <h2>{home === 3 ? "Find your favourite" : home === 4 ? "The dessert menu" : "Shop by Category"}</h2>
         <div className="grid">{menu.map(([category],i)=><button key={category} onClick={()=>open(category)}><span className="photo" style={{backgroundImage:"url(/"+i+".webp)"}}/>{category}</button>)}</div>
       </section>
       <section className="spotlight">
@@ -189,7 +226,7 @@ export default function Home() {
         <div className="feature-copy">
           <div className="label">From our kitchen</div>
           <h2>{feature[1]}</h2>
-          <p>{second
+          <p>{showJar
             ? "A spoonful of vanilla cream, soft chocolate sponge and a glossy layer of ganache. Dig all the way down for a taste of every layer."
             : "Sweet, tangy strawberries meet a warm pour of milk chocolate. We make each cup to order so the fruit stays juicy and the chocolate stays silky."}</p>
           <button className="cta" onClick={()=>open(feature[0])}>
@@ -199,7 +236,7 @@ export default function Home() {
       </section>
 
       <section className="picks">
-        <h2>Bakes &amp; Shakes</h2>
+        <h2>{home === 4 ? "Bakes & shakes" : "Bakes & Shakes"}</h2>
         <div className="pick-list">
           {[1, 3, 4, 5].map(i => {
             const [category, name, price, description] = menu[i];
@@ -306,6 +343,7 @@ export default function Home() {
     </dialog>
   </>;
 }
+
 
 
 
